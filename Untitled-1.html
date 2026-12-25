@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matara Water Voice | Community Irrigation Portal</title>
+<style>
+:root{
+  --navy:#12355B;--green:#146B4A;--green2:#21845C;
+  --blue:#EAF3FA;--mint:#EAF5EF;--yellow:#FFF5D9;
+  --pink:#FCEDEE;--ink:#203047;--muted:#68788B;
+  --line:#E1E8EF;--white:#fff;--bg:#F5F8FA;
+  --shadow:0 8px 26px rgba(18,53,91,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--white);border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:20}
+.nav{max-width:1250px;margin:auto;padding:12px 22px;display:flex;
+align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy)}
+.logo{height:42px;width:42px;border-radius:13px;background:var(--green);
+color:white;display:grid;place-items:center;font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:650}
+.navlinks a:hover{color:var(--green)}
+.navbutton,.primary{background:var(--green);color:white;border:0;
+padding:11px 17px;border-radius:10px;font-weight:700}
+.secondary{background:var(--blue);color:var(--navy);border:1px solid #D7E6F2;
+padding:10px 15px;border-radius:10px;font-weight:700}
+.ghost{background:white;color:var(--navy);border:1px solid var(--line);
+padding:9px 13px;border-radius:9px;font-weight:650}
+main{max-width:1250px;margin:auto;padding:26px 22px 70px}
+.hero{background:linear-gradient(115deg,#12355B,#17664D);color:white;
+border-radius:22px;padding:42px;position:relative;overflow:hidden;
+box-shadow:var(--shadow)}
+.hero:after{content:"💧";position:absolute;right:8%;top:10px;
+font-size:150px;opacity:.10}
+.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;
+font-weight:800;color:#BFE5D1}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;
+margin:12px 0;max-width:700px}
+.hero p{max-width:700px;color:#E3F0F4}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .secondary{background:#fff;color:var(--navy)}
+.notice{font-size:12px;background:#FFF7DF;color:#6D5314;
+border:1px solid #F0DFAC;padding:10px 13px;border-radius:9px;
+display:inline-block;margin-top:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 32px}
+.stat,.panel,.feature{background:white;border:1px solid var(--line);
+border-radius:16px;padding:19px;box-shadow:var(--shadow)}
+.stat strong{font-size:25px;color:var(--navy);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.section{margin-top:38px;scroll-margin-top:90px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;
+gap:15px;margin-bottom:16px}
+.section-head h2{margin:0;color:var(--navy);font-size:25px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.kicker{font-size:11px;color:var(--green);font-weight:800;
+letter-spacing:1.3px;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.panel h3{margin:0 0 10px;color:var(--navy);font-size:17px}
+.muted{color:var(--muted);font-size:13px}
+.tag{display:inline-block;border-radius:30px;padding:4px 9px;
+font-size:11px;font-weight:750;background:var(--mint);color:var(--green)}
+.tag.blue{background:var(--blue);color:var(--navy)}
+.tag.yellow{background:var(--yellow);color:#87620C}
+.tag.pink{background:var(--pink);color:#9B3F49}
+label{display:block;font-size:12px;font-weight:750;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #D9E2EA;
+border-radius:9px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green);
+box-shadow:0 0 0 3px #146B4A18}
+textarea{resize:vertical;min-height:85px}
+button:focus-visible,a:focus-visible{outline:3px solid #E8BD55;outline-offset:3px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.message{font-size:13px;margin-top:12px;padding:10px 12px;
+border-radius:9px;background:var(--mint);color:var(--green);display:none}
+.message.show{display:block}
+.issue-list{display:grid;gap:10px;margin-top:15px}
+.issue{border:1px solid var(--line);border-radius:12px;padding:13px;
+display:flex;justify-content:space-between;gap:12px;align-items:center}
+.issue strong{font-size:13px;display:block}
+.issue small{font-size:11px;color:var(--muted)}
+.map-layout{display:grid;grid-template-columns:1.45fr .8fr;gap:16px}
+.mapbox{background:#EAF2E9;border:1px solid #D8E5D8;border-radius:15px;
+overflow:hidden;position:relative}
+.mapbox svg{display:block;width:100%;height:auto;min-height:330px}
+.map-pin{cursor:pointer}
+.map-pin circle{stroke:white;stroke-width:3}
+.map-pin text{font-size:15px;pointer-events:none}
+.map-pin:hover circle{stroke:#12355B;stroke-width:5}
+.map-caption{position:absolute;bottom:10px;left:12px;
+background:#ffffffdf;padding:5px 9px;border-radius:6px;
+font-size:10px;color:var(--muted)}
+.map-detail{background:var(--blue);padding:15px;border-radius:12px;
+margin-top:10px;min-height:130px}
+.map-detail h4{margin:0 0 5px;color:var(--navy)}
+.map-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;font-size:11px}
+.dot{height:9px;width:9px;display:inline-block;border-radius:50%;margin-right:4px}
+.vote-item{border:1px solid var(--line);padding:14px;border-radius:12px;
+margin-top:10px}
+.vote-top{display:flex;justify-content:space-between;gap:10px}
+.vote-item h4{margin:0;color:var(--navy);font-size:14px}
+.vote-item p{font-size:12px;color:var(--muted);margin:5px 0}
+.vote-actions{display:flex;align-items:center;gap:9px;margin-top:9px}
+.vote-count{font-weight:800;color:var(--green);font-size:13px}
+.vote-actions button{border:1px solid var(--line);background:white;
+border-radius:8px;padding:6px 10px;font-size:12px}
+.vote-actions button:disabled{opacity:.5;cursor:not-allowed}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);
+vertical-align:top}
+th{background:#F2F6F8;color:var(--navy)}
+.status{display:inline-block;border-radius:20px;padding:4px 8px;
+font-size:10px;font-weight:800;background:var(--yellow);color:#87620C}
+.status.progress{background:var(--blue);color:var(--navy)}
+.status.done{background:var(--mint);color:var(--green)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:white;
+padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700}
+.filters button.active{background:var(--navy);color:white}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.step{border:1px solid var(--line);background:white;padding:13px 9px;
+border-radius:12px;text-align:center;cursor:pointer}
+.step.active{background:var(--navy);color:white;border-color:var(--navy)}
+.step b{display:block;font-size:19px}
+.step span{font-size:11px;font-weight:700}
+.step-detail{margin-top:13px;background:var(--mint);padding:16px;
+border-radius:12px}
+.step-detail h3{margin:0 0 5px;color:var(--green)}
+.power-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.power-card{padding:16px;border-radius:13px;border:1px solid var(--line)}
+.power-card h3{font-size:14px;color:var(--navy);margin:0 0 7px}
+.power-card p{font-size:12px;color:var(--muted);margin:0}
+.ladder{margin-top:13px}
+.ladder input{padding:0;accent-color:var(--green)}
+.ladder-level{background:var(--blue);padding:15px;border-radius:12px;margin-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;
+color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+.small-note{font-size:11px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:850px){
+ .nav{align-items:flex-start;flex-wrap:wrap}
+ .navlinks{order:3;width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid2,.map-layout{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .power-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ main{padding:15px 12px 45px}.hero{padding:27px 20px}
+ .stats,.grid3,.form-row{grid-template-columns:1fr 1fr}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .footer{flex-direction:column}
+}
+@media print{
+ .topbar,.hero-actions,.form-actions,.filters,.vote-actions,.navbutton,
+ .no-print{display:none!important}
+ body{background:white}.panel,.stat{box-shadow:none;break-inside:avoid}
+ main{max-width:none;padding:0}.section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="#home">
+   <span class="logo">💧</span>
+   <span>MATARA WATER VOICE<small>Community Irrigation Partnership Portal</small></span>
+  </a>
+  <div class="navlinks">
+   <a href="#report">Report issue</a>
+   <a href="#map">Community map</a>
+   <a href="#priorities">Priorities</a>
+   <a href="#tracking">Track responses</a>
+   <a href="#monitor">Monitoring</a>
+  </div>
+  <button class="navbutton" onclick="document.querySelector('#report').scrollIntoView()">Submit a report</button>
+ </nav>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="eyebrow">A proposed community–institution partnership</div>
+  <h1>Give every water concern a voice.</h1>
+  <p>
+   A shared online space where irrigation-dependent communities can report
+   problems, map local knowledge, propose improvements, prioritise needs
+   and follow up on institutional responses.
+  </p>
+  <div class="hero-actions">
+   <button class="primary" style="background:white;color:#12355B"
+   onclick="document.querySelector('#report').scrollIntoView()">Report an issue →</button>
+   <button class="secondary" onclick="document.querySelector('#priorities').scrollIntoView()">Explore community priorities</button>
+  </div>
+  <div class="notice">Prototype demonstration · Sample information only · Not an official government portal</div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><strong id="reportCount">05</strong><span>Demonstration reports</span></div>
+  <div class="stat"><strong id="proposalCount">04</strong><span>Sample community proposals</span></div>
+  <div class="stat"><strong>3</strong><span>Participation levels demonstrated</span></div>
+  <div class="stat"><strong>1</strong><span>Shared information space</span></div>
+ </section>
+
+ <section class="section" id="how">
+  <div class="section-head">
+   <div><div class="kicker">01 · Portal purpose</div><h2>What can people do here?</h2>
+   <p>Practical functions that could be introduced through a phased pilot.</p></div>
+  </div>
+  <div class="grid3">
+   <article class="feature"><div style="font-size:25px">📍</div><h3>Report and locate</h3>
+    <p class="muted">Submit a local water or irrigation concern and identify where it occurs.</p>
+    <span class="tag">Community input</span></article>
+   <article class="feature"><div style="font-size:25px">🗳️</div><h3>Set priorities together</h3>
+    <p class="muted">Discuss and rank proposed improvements through a transparent community process.</p>
+    <span class="tag">Shared prioritisation</span></article>
+   <article class="feature"><div style="font-size:25px">📋</div><h3>Follow up and monitor</h3>
+    <p class="muted">See who is responsible, what response was given and whether action has progressed.</p>
+    <span class="tag">Accountability</span></article>
+  </div>
+ </section>
+
+ <section class="section" id="report">
+  <div class="section-head">
+   <div><div class="kicker">02 · Community reporting</div><h2>Report an irrigation issue</h2>
+   <p>Farmers and residents can submit observations from their area.</p></div>
+   <span class="tag blue">Interactive demonstration</span>
+  </div>
+  <div class="grid2">
+   <div class="panel">
+    <h3>Submit a new report</h3>
+    <p class="muted">A real pilot could accept reports through this form, with optional assistance from a Farmer Organisation.</p>
+    <form id="reportForm">
+     <label for="reportType">Type of issue</label>
+     <select id="reportType" required>
+      <option value="">Select an issue</option>
+      <option>Canal blockage</option><option>Water shortage</option>
+      <option>Damaged irrigation structure</option><option>Drainage / flooding concern</option>
+      <option>Canal encroachment</option><option>Other local water concern</option>
+     </select>
+     <div class="form-row">
+      <div><label for="reportArea">Area / village</label><input id="reportArea" required placeholder="Enter area or village"></div>
+      <div><label for="reportGroup">Your role</label>
+       <select id="reportGroup"><option>Farmer</option><option>Farmer Organisation</option><option>Resident</option><option>Other community member</option></select>
+      </div>
+     </div>
+     <label for="reportDescription">Describe what happened</label>
+     <textarea id="reportDescription" required placeholder="Explain the issue, its effect and when it occurs."></textarea>
+     <label for="reportPhoto">Photograph (optional)</label>
+     <input id="reportPhoto" type="file" accept="image/*">
+     <p class="small-note">Prototype note: the selected photograph is not uploaded to a server or stored permanently.</p>
+     <div class="form-actions"><button class="primary" type="submit">Submit report</button>
+     <button class="ghost" type="reset">Clear form</button></div>
+     <div id="reportMessage" class="message" role="status"></div>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>How a report should be handled</h3>
+    <div class="issue-list">
+     <div class="issue"><div><strong>1. Submission received</strong><small>Community member submits an observation.</small></div><span class="tag">Step 1</span></div>
+     <div class="issue"><div><strong>2. Verification</strong><small>Farmer Organisation or relevant officer checks the details.</small></div><span class="tag blue">Step 2</span></div>
+     <div class="issue"><div><strong>3. Referral</strong><small>Refer the issue to the responsible institution.</small></div><span class="tag blue">Step 3</span></div>
+     <div class="issue"><div><strong>4. Response</strong><small>Record the decision, explanation and expected next step.</small></div><span class="tag yellow">Step 4</span></div>
+     <div class="issue"><div><strong>5. Community follow-up</strong><small>Check whether the action has been completed.</small></div><span class="tag">Step 5</span></div>
+    </div>
+    <hr>
+    <p class="muted"><b>Important:</b> Submission does not automatically mean approval, funding or immediate repair. The responsible institution must assess matters within its legal and technical authority.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="map">
+  <div class="section-head">
+   <div><div class="kicker">03 · Local knowledge</div><h2>Community water and irrigation map</h2>
+   <p>Bring local observations together with spatial planning information.</p></div>
+  </div>
+  <div class="map-layout">
+   <div class="mapbox">
+    <svg viewBox="0 0 720 420" role="img" aria-label="Illustrative map showing a river, canals, paddy fields and community observation points">
+     <rect width="720" height="420" fill="#E9F1E5"/>
+     <path d="M0 45 Q120 10 210 85 T430 85 T720 25 L720 0 L0 0Z" fill="#D8E9D1"/>
+     <path d="M0 300 Q120 250 220 320 T450 300 T720 340 L720 420 L0 420Z" fill="#D8E9D1"/>
+     <path d="M0 120 Q140 90 230 150 T430 130 T720 190" fill="none" stroke="#74B8D2" stroke-width="22" opacity=".9"/>
+     <path d="M0 120 Q140 90 230 150 T430 130 T720 190" fill="none" stroke="#C5E9F4" stroke-width="5"/>
+     <path d="M120 10 Q180 100 270 180 T390 410" fill="none" stroke="#80B7D0" stroke-width="8"/>
+     <path d="M440 20 Q390 120 480 210 T620 410" fill="none" stroke="#80B7D0" stroke-width="7"/>
+     <g fill="#C4DDAF" stroke="#9CBD8D" stroke-width="1">
+      <rect x="40" y="195" width="105" height="70" rx="8"/><rect x="160" y="210" width="100" height="75" rx="8"/>
+      <rect x="300" y="215" width="105" height="75" rx="8"/><rect x="490" y="75" width="115" height="65" rx="8"/>
+      <rect x="520" y="260" width="125" height="75" rx="8"/>
+     </g>
+     <g fill="#719F62" font-size="12" font-weight="700">
+      <text x="65" y="235">Paddy</text><text x="184" y="252">Paddy</text>
+      <text x="330" y="255">Paddy</text><text x="530" y="110">Wetland</text>
+      <text x="552" y="300">Paddy</text>
+     </g>
+     <g fill="#B4B8B5" stroke="#969D9B">
+      <path d="M0 365 L720 365 L720 379 L0 379Z"/>
+      <path d="M290 0 L305 0 L305 420 L290 420Z"/>
+     </g>
+     <g fill="#516271" font-size="12" font-weight="700">
+      <text x="318" y="26">Local road</text><text x="18" y="397">Community area</text>
+     </g>
+     <g class="map-pin" data-pin="p1" tabindex="0" role="button" aria-label="Sample canal blockage">
+      <circle cx="185" cy="130" r="15" fill="#D85B52"/><text x="180" y="135" fill="white">!</text>
+     </g>
+     <g class="map-pin" data-pin="p2" tabindex="0" role="button" aria-label="Sample drainage concern">
+      <circle cx="470" cy="225" r="15" fill="#D69A28"/><text x="465" y="230" fill="white">!</text>
+     </g>
+     <g class="map-pin" data-pin="p3" tabindex="0" role="button" aria-label="Sample paddy land concern">
+      <circle cx="365" cy="315" r="15" fill="#27845C"/><text x="360" y="320" fill="white">✓</text>
+     </g>
+     <g class="map-pin" data-pin="p4" tabindex="0" role="button" aria-label="Sample canal encroachment concern">
+      <circle cx="580" cy="175" r="15" fill="#D85B52"/><text x="575" y="180" fill="white">!</text>
+     </g>
+    </svg>
+    <div class="map-caption">Illustrative spatial layout · Not to scale · Not a verified Matara map</div>
+   </div>
+   <div class="panel">
+    <h3>Community observations</h3>
+    <p class="muted">Select a marker to view the sample observation and possible next step.</p>
+    <div class="map-legend">
+     <span><i class="dot" style="background:#D85B52"></i>Reported concern</span>
+     <span><i class="dot" style="background:#D69A28"></i>Needs assessment</span>
+     <span><i class="dot" style="background:#27845C"></i>Protection priority</span>
+    </div>
+    <div class="map-detail" id="mapDetail">
+     <h4>Select a map marker</h4><p class="muted">The selected observation will appear here.</p>
+    </div>
+    <hr>
+    <h3>Why map community knowledge?</h3>
+    <p class="muted">Local residents can identify places that may not be visible in official datasets, such as recurring blockages, water shortages and changes affecting canal access.</p>
+    <p class="small-note">A real version could use verified GPS locations and a GIS layer maintained with the relevant authorities.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="priorities">
+  <div class="section-head">
+   <div><div class="kicker">04 · Shared priority setting</div><h2>Community priority board</h2>
+   <p>Demonstrate how community members can rank proposed irrigation improvements.</p></div>
+   <span class="tag">Illustrative voting</span>
+  </div>
+  <div class="grid2">
+   <div class="panel">
+    <h3>Proposed community priorities</h3>
+    <p class="muted">Select “Support” to register a demonstration vote. One vote per proposal is allowed in this browser session.</p>
+    <div id="voteList"></div>
+    <div id="voteMessage" class="message" role="status"></div>
+   </div>
+   <div class="panel">
+    <h3>How priorities become decisions</h3>
+    <div class="issue-list">
+     <div class="issue"><div><strong>Community discussion</strong><small>Identify needs and compare proposals.</small></div></div>
+     <div class="issue"><div><strong>Priority ranking</strong><small>Record community preferences transparently.</small></div></div>
+     <div class="issue"><div><strong>Technical assessment</strong><small>Relevant agencies review feasibility and responsibilities.</small></div></div>
+     <div class="issue"><div><strong>Formal decision</strong><small>Competent authority decides on approval and resources.</small></div></div>
+     <div class="issue"><div><strong>Public progress update</strong><small>Publish decisions and explain delays or rejections.</small></div></div>
+    </div>
+    <hr>
+    <p class="muted"><b>What the portal does:</b> makes priorities visible and records community preferences.</p>
+    <p class="muted"><b>What the portal does not do:</b> allocate public money or replace statutory approvals.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="tracking">
+  <div class="section-head">
+   <div><div class="kicker">05 · Transparency</div><h2>Track proposals and institutional responses</h2>
+   <p>Every proposal should have a visible response and a responsible contact institution.</p></div>
+  </div>
+  <div class="panel">
+   <div class="filters" id="statusFilters">
+    <button class="active" data-filter="All">All</button>
+    <button data-filter="Received">Received</button>
+    <button data-filter="Under review">Under review</button>
+    <button data-filter="In progress">In progress</button>
+    <button data-filter="Not approved">Not approved</button>
+    <button data-filter="Completed">Completed</button>
+   </div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Reference</th><th>Community proposal</th><th>Responsible institution (proposed)</th><th>Response / next step</th><th>Status</th></tr></thead>
+     <tbody id="responseTable"></tbody>
+    </table>
+   </div>
+   <p class="small-note">All records shown are illustrative examples. A real portal would require authorised staff to verify submissions and update response records.</p>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="panel">
+    <h3>Submit a proposal for review</h3>
+    <form id="proposalForm">
+     <label for="proposalTitle">Proposal title</label>
+     <input id="proposalTitle" required placeholder="e.g. Improve water distribution">
+     <label for="proposalDetails">What should be improved?</label>
+     <textarea id="proposalDetails" required placeholder="Describe the issue and your suggested solution."></textarea>
+     <label for="proposalArea">Area / village</label>
+     <input id="proposalArea" required placeholder="Enter area">
+     <div class="form-actions"><button class="primary" type="submit">Submit proposal</button></div>
+     <div class="message" id="proposalMessage" role="status"></div>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>What makes the process accountable?</h3>
+    <ul class="muted" style="padding-left:19px">
+     <li>A unique reference number for every submission.</li>
+     <li>A named responsible institution or referral office.</li>
+     <li>A record of the response and reason for a decision.</li>
+     <li>A visible status and date of the latest update.</li>
+     <li>A way for the community to request clarification.</li>
+    </ul>
+    <p class="small-note">A proposed response target, such as acknowledging submissions within 7 working days, would need institutional agreement before being advertised as a service standard.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="monitor">
+  <div class="section-head">
+   <div><div class="kicker">06 · Community monitoring</div><h2>Monitor actions together</h2>
+   <p>Participation should continue after a proposal has been submitted.</p></div>
+  </div>
+  <div class="grid2">
+   <div class="panel">
+    <h3>Community monitoring record</h3>
+    <form id="monitorForm">
+     <label for="monitorProject">Project / activity</label>
+     <select id="monitorProject">
+      <option>Canal maintenance</option><option>Drainage improvement</option>
+      <option>Water distribution review</option><option>Protection of agricultural land</option>
+     </select>
+     <label for="monitorObservation">Community observation</label>
+     <textarea id="monitorObservation" required placeholder="What has been observed? Has work started or been completed?"></textarea>
+     <label for="monitorStatus">Observed progress</label>
+     <select id="monitorStatus"><option>Not started</option><option>Work started</option><option>Partially completed</option><option>Completed - community verification needed</option><option>Concern requiring follow-up</option></select>
+     <div class="form-actions"><button class="primary" type="submit">Add monitoring record</button></div>
+     <div class="message" id="monitorMessage" role="status"></div>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>Recent monitoring observations</h3>
+    <div id="monitorRecords" class="issue-list">
+     <div class="issue"><div><strong>Sample: Canal maintenance</strong><small>Community verification pending.</small></div><span class="tag yellow">Pending</span></div>
+     <div class="issue"><div><strong>Sample: Drainage improvement</strong><small>Requires technical review.</small></div><span class="tag blue">Review</span></div>
+    </div>
+    <hr>
+    <p class="muted">Community monitoring can include field observations, photographs, meeting records and feedback from affected farmers. It should complement—not replace—technical inspection and official certification.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="participation">
+  <div class="section-head">
+   <div><div class="kicker">07 · Decision-making power</div><h2>From consultation to partnership</h2>
+   <p>The portal should make the level of community influence clear.</p></div>
+  </div>
+  <div class="ladder panel">
+   <label for="ladderRange">Explore Arnstein's participation ladder</label>
+   <input type="range" min="1" max="8" value="6" id="ladderRange">
+   <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)">
+    <span>Level 1</span><span>Level 4</span><span>Level 6</span><span>Level 8</span>
+   </div>
+   <div class="ladder-level" id="ladderOutput">
+    <span class="tag">Proposed direction</span>
+    <h3 style="margin:8px 0;color:var(--navy)">Level 6 – Partnership</h3>
+    <p class="muted">Communities and institutions negotiate priorities and share responsibility for agreed decisions. The portal records proposals, discussions, responsibilities and responses.</p>
+   </div>
+  </div>
+  <div class="power-grid" style="margin-top:15px">
+   <div class="power-card" style="background:var(--mint)">
+    <h3>Community-led decisions</h3>
+    <p>Selection of community representatives, community meeting arrangements, local monitoring priorities and community-agreed priorities.</p>
+    <p><span class="tag">Levels 7–8 for defined matters</span></p>
+   </div>
+   <div class="power-card" style="background:var(--blue)">
+    <h3>Shared decisions</h3>
+    <p>Discussion and prioritisation of irrigation improvements, local water-management proposals and maintenance needs.</p>
+    <p><span class="tag blue">Level 6</span></p>
+   </div>
+   <div class="power-card" style="background:var(--yellow)">
+    <h3>Institutional decisions</h3>
+    <p>Statutory approvals, engineering certification, public expenditure and decisions requiring legal authority.</p>
+    <p><span class="tag yellow">Institutional authority</span></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="council">
+  <div class="section-head">
+   <div><div class="kicker">08 · Governance</div><h2>Who should manage the portal?</h2>
+   <p>A practical arrangement for a small pilot before expanding across the area.</p></div>
+  </div>
+  <div class="grid2">
+   <div class="panel">
+    <h3>Proposed community–institution council</h3>
+    <p class="muted">An illustrative composition, to be agreed with participating organisations.</p>
+    <div style="height:18px;background:#EAF3FA;border-radius:20px;overflow:hidden;margin:17px 0">
+     <div style="height:100%;width:60%;background:#21845C"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:10px">
+     <div><strong style="color:var(--green);font-size:23px">60%</strong><div class="muted">Community representatives</div></div>
+     <div><strong style="color:var(--navy);font-size:23px">40%</strong><div class="muted">Institutional representatives</div></div>
+    </div>
+    <hr>
+    <p class="muted"><b>Community representation:</b> Farmer Organisations, women farmers, smallholders, tenant farmers and affected residents.</p>
+    <p class="muted"><b>Institutional representation:</b> Relevant irrigation and agrarian officers, local authority and planning representatives.</p>
+   </div>
+   <div class="panel">
+    <h3>Roles and responsibilities</h3>
+    <ul class="muted" style="padding-left:19px">
+     <li><b>Farmer Organisations:</b> support reporting, community discussions and verification of local observations.</li>
+     <li><b>Community representatives:</b> communicate local priorities and monitor agreed actions.</li>
+     <li><b>Relevant public institutions:</b> assess submissions, provide technical guidance and issue formal responses.</li>
+     <li><b>Portal coordinator:</b> maintain records, publish updates and protect personal information.</li>
+    </ul>
+    <p class="small-note">The portal should not expose private phone numbers, personal details or sensitive land information publicly. User permissions and moderation are necessary in a real implementation.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="implementation">
+  <div class="section-head">
+   <div><div class="kicker">09 · Practical implementation</div><h2>How could this actually be introduced?</h2>
+   <p>A phased approach avoids promising a system that is too expensive or difficult to maintain.</p></div>
+  </div>
+  <div class="grid3">
+   <div class="panel"><span class="tag">Phase 1</span><h3>Small pilot</h3>
+    <p class="muted">Work with a selected Farmer Organisation and a small community area. Begin with issue reporting, a basic map and a response register.</p></div>
+   <div class="panel"><span class="tag blue">Phase 2</span><h3>Institutional partnership</h3>
+    <p class="muted">Agree on referral contacts, verification procedures, response responsibilities and regular community review meetings.</p></div>
+   <div class="panel"><span class="tag yellow">Phase 3</span><h3>Expand and improve</h3>
+    <p class="muted">Add verified GIS layers, role-based accounts, document storage, monitoring reports and additional participating organisations.</p></div>
+  </div>
+  <div class="panel" style="margin-top:15px">
+   <h3>Technology that could support a real portal</h3>
+   <div class="grid3">
+    <div><b style="color:var(--navy)">Responsive website</b><p class="muted">Accessible from mobile phones and computers.</p></div>
+    <div><b style="color:var(--navy)">Open-source GIS</b><p class="muted">A map using verified spatial data and community observations.</p></div>
+    <div><b style="color:var(--navy)">Managed records</b><p class="muted">A secure database, user permissions, backups and response logs.</p></div>
+   </div>
+   <p class="small-note">The demonstration on this page is a front-end prototype. Permanent storage, user accounts, authentication, live maps, notifications, institutional workflows and data security would require additional development and an agreed operating organisation.</p>
+  </div>
+ </section>
+
+ <footer class="footer">
+  <div><b>MATARA WATER VOICE</b><br>Community-led irrigation and spatial planning partnership</div>
+  <div>Academic planning prototype · Demonstration data only<br>Not an official government service</div>
+  <button class="ghost no-print" onclick="window.print()">Print / Save as PDF</button>
+ </footer>
+</main>
+
+<script>
+/* Demonstration data only. These records are not verified Matara observations. */
+
+const sampleReports = [
+ {id:"MWV-001",type:"Canal blockage",area:"Illustrative location A",group:"Farmer",description:"Sample observation: water flow may be restricted by debris.",status:"Under review"},
+ {id:"MWV-002",type:"Drainage / flooding concern",area:"Illustrative location B",group:"Resident",description:"Sample observation: drainage capacity requires assessment.",status:"Received"},
+ {id:"MWV-003",type:"Agricultural land protection",area:"Illustrative location C",group:"Farmer Organisation",description:"Sample observation: agricultural land use needs discussion.",status:"Under review"},
+ {id:"MWV-004",type:"Canal encroachment",area:"Illustrative location D",group:"Farmer",description:"Sample observation: canal reservation requires verification.",status:"Received"},
+ {id:"MWV-005",type:"Water shortage",area:"Illustrative location E",group:"Farmer",description:"Sample observation: water distribution needs review.",status:"In progress"}
+];
+
+const proposals = [
+ {title:"Assess and maintain a minor irrigation canal",description:"Community proposal for a joint inspection and maintenance plan.",votes:12},
+ {title:"Review local drainage and flood concerns",description:"Identify drainage bottlenecks and agree on possible improvements.",votes:10},
+ {title:"Protect agricultural land and canal reservations",description:"Review land-use changes and protect important irrigation corridors.",votes:9},
+ {title:"Introduce community water observations",description:"Record water availability and local observations with relevant officers.",votes:7}
+];
+
+const records = [
+ {id:"MWV-P01",title:"Canal maintenance inspection",institution:"Relevant irrigation authority",response:"Technical inspection proposed; location and condition require verification.",status:"Under review"},
+ {id:"MWV-P02",title:"Drainage improvement proposal",institution:"Relevant local authority / drainage agency",response:"Requires coordination and technical assessment.",status:"Received"},
+ {id:"MWV-P03",title:"Agricultural land protection",institution:"Relevant planning and land authorities",response:"Requires review against applicable planning and land-use regulations.",status:"In progress"},
+ {id:"MWV-P04",title:"Community water monitoring",institution:"Farmer Organisation and relevant water authority",response:"Proposed for discussion at a community meeting.",status:"Not approved"}
+];
+
+let nextNumber = 6;
+let nextProposalNumber = 5;
+let selectedFilter = "All";
+const voted = new Set();
+
+function updateStats(){
+ document.getElementById("reportCount").textContent =
+ String(sampleReports.length).padStart(2,"0");
+ document.getElementById("proposalCount").textContent =
+ String(proposals.length).padStart(2,"0");
+}
+
+function renderVotes(){
+ const container = document.getElementById("voteList");
+ container.replaceChildren();
+ proposals.forEach((proposal,index)=>{
+  const card=document.createElement("div");
+  card.className="vote-item";
+  const top=document.createElement("div");top.className="vote-top";
+  const title=document.createElement("h4");title.textContent=proposal.title;
+  const count=document.createElement("span");count.className="vote-count";
+  count.textContent=proposal.votes+" supports";
+  top.append(title,count);
+  const desc=document.createElement("p");desc.textContent=proposal.description;
+  const actions=document.createElement("div");actions.className="vote-actions";
+  const button=document.createElement("button");
+  button.textContent=voted.has(index)?"Supported ✓":"Support proposal";
+  button.disabled=voted.has(index);
+  button.addEventListener("click",()=>{
+   if(voted.has(index))return;
+   voted.add(index);proposal.votes++;
+   renderVotes();
+   showMessage("voteMessage","Your demonstration support has been recorded in this browser session.");
+  });
+  actions.append(button);
+  card.append(top,desc,actions);
+  container.append(card);
+ });
+}
+
+function renderRecords(){
+ const body=document.getElementById("responseTable");
+ body.replaceChildren();
+ const filtered=records.filter(r=>selectedFilter==="All"||r.status===selectedFilter);
+ if(!filtered.length){
+  const tr=document.createElement("tr"),td=document.createElement("td");
+  td.colSpan=5;td.textContent="No records in this category.";
+  tr.append(td);body.append(tr);return;
+ }
+ filtered.forEach(r=>{
+  const tr=document.createElement("tr");
+  [r.id,r.title,r.institution,r.response].forEach(value=>{
+   const td=document.createElement("td");td.textContent=value;tr.append(td);
+  });
+  const statusCell=document.createElement("td");
+  const badge=document.createElement("span");badge.className="status";
+  if(r.status==="In progress")badge.classList.add("progress");
+  if(r.status==="Completed")badge.classList.add("done");
+  badge.textContent=r.status;statusCell.append(badge);tr.append(statusCell);
+  body.append(tr);
+ });
+}
+
+function showMessage(id,text){
+ const el=document.getElementById(id);
+ el.textContent=text;el.classList.add("show");
+}
+
+document.getElementById("reportForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const type=document.getElementById("reportType").value;
+ const area=document.getElementById("reportArea").value.trim();
+ const group=document.getElementById("reportGroup").value;
+ const description=document.getElementById("reportDescription").value.trim();
+ if(!type||!area||!description)return;
+ const id="MWV-"+String(nextNumber++).padStart(3,"0");
+ sampleReports.push({id,type,area,group,description,status:"Received"});
+ updateStats();
+ showMessage("reportMessage","Demonstration report "+id+" received. In a real portal, this reference would be stored in a secure database and referred for verification.");
+ event.target.reset();
+});
+
+document.getElementById("proposalForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const title=document.getElementById("proposalTitle").value.trim();
+ const details=document.getElementById("proposalDetails").value.trim();
+ const area=document.getElementById("proposalArea").value.trim();
+ if(!title||!details||!area)return;
+ const id="MWV-P"+String(nextProposalNumber++).padStart(2,"0");
+ records.push({
+  id,title,
+  institution:"To be assigned by the portal coordinator",
+  response:"Received from "+area+". Awaiting verification and referral.",
+  status:"Received"
+ });
+ proposals.push({title,description:details+" Area: "+area,votes:0});
+ updateStats();renderVotes();renderRecords();
+ showMessage("proposalMessage","Proposal "+id+" added to the demonstration register with Received status.");
+ event.target.reset();
+});
+
+document.getElementById("monitorForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const project=document.getElementById("monitorProject").value;
+ const observation=document.getElementById("monitorObservation").value.trim();
+ const status=document.getElementById("monitorStatus").value;
+ if(!observation)return;
+ const item=document.createElement("div");item.className="issue";
+ const content=document.createElement("div");
+ const title=document.createElement("strong");title.textContent=project;
+ const detail=document.createElement("small");detail.textContent=observation;
+ content.append(title,detail);
+ const badge=document.createElement("span");badge.className="tag blue";
+ badge.textContent=status;
+ item.append(content,badge);
+ document.getElementById("monitorRecords").prepend(item);
+ showMessage("monitorMessage","Your monitoring observation has been added to the local demonstration view.");
+ event.target.reset();
+});
+
+document.querySelectorAll("#statusFilters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedFilter=button.dataset.filter;
+  document.querySelectorAll("#statusFilters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");renderRecords();
+ });
+});
+
+const pinDetails={
+ p1:{title:"Sample: Canal blockage",text:"Community observation: debris may be restricting water flow.",action:"Possible next step: verify the location with the Farmer Organisation and refer the matter to the relevant irrigation officer.",type:"Reported concern"},
+ p2:{title:"Sample: Drainage concern",text:"Community observation: a local drainage issue may affect surrounding land.",action:"Possible next step: record the affected area and request a joint drainage assessment.",type:"Needs assessment"},
+ p3:{title:"Sample: Paddy land protection",text:"Community observation: agricultural land may need stronger protection.",action:"Possible next step: review land-use information and discuss the matter with relevant planning and agricultural authorities.",type:"Protection priority"},
+ p4:{title:"Sample: Canal reservation concern",text:"Community observation: a possible encroachment requires verification.",action:"Possible next step: confirm the canal boundary and applicable reservation through authorised records and a field inspection.",type:"Reported concern"}
+};
+function showPin(key){
+ const item=pinDetails[key];if(!item)return;
+ const detail=document.getElementById("mapDetail");
+ detail.replaceChildren();
+ const title=document.createElement("h4");title.textContent=item.title;
+ const type=document.createElement("span");type.className="tag";type.textContent=item.type;
+ const text=document.createElement("p");text.className="muted";text.textContent=item.text;
+ const action=document.createElement("p");action.className="muted";action.textContent=item.action;
+ detail.append(title,type,text,action);
+}
+document.querySelectorAll(".map-pin").forEach(pin=>{
+ pin.addEventListener("click",()=>showPin(pin.dataset.pin));
+ pin.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();showPin(pin.dataset.pin);}
+ });
+});
+
+const ladderDescriptions={
+ 1:["Manipulation","People are used to support a decision already made. This does not provide genuine community influence."],
+ 2:["Therapy","Participation is used to change or educate people rather than share decision-making power."],
+ 3:["Informing","People receive information, but have little opportunity to influence decisions."],
+ 4:["Consultation","Farmers can express concerns through meetings or surveys, but authorities may not be required to act on them."],
+ 5:["Placation","Community representatives may advise, but institutions retain most decision-making power."],
+ 6:["Partnership","Communities and institutions negotiate, share responsibilities and agree on defined priorities."],
+ 7:["Delegated Power","Communities receive authority over specific agreed decisions within a defined mandate."],
+ 8:["Citizen Control","Communities exercise control over defined programmes or decisions, with appropriate resources and accountability."]
+};
+document.getElementById("ladderRange").addEventListener("input",event=>{
+ const level=Number(event.target.value);
+ const [name,description]=ladderDescriptions[level];
+ const output=document.getElementById("ladderOutput");
+ output.replaceChildren();
+ const badge=document.createElement("span");badge.className="tag";
+ badge.textContent=level>=6?"Partnership proposal":level===4?"Common consultation approach":"Participation level";
+ const heading=document.createElement("h3");heading.style.cssText="margin:8px 0;color:var(--navy)";
+ heading.textContent="Level "+level+" – "+name;
+ const text=document.createElement("p");text.className="muted";text.textContent=description;
+ output.append(badge,heading,text);
+});
+
+updateStats();renderVotes();renderRecords();
+</script>
+</body>
+</html>
